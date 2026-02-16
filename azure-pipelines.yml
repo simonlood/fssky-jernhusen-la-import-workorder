@@ -1,0 +1,58 @@
+trigger:
+    branches:
+        include:
+            - test
+            - main
+
+pool:
+    vmImage: 'windows-latest'
+
+variables:
+    subscriptionId: '63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42'
+    location: 'Sweden Central'
+    templateFile: 'fs-int-jernhusen-la-import-workorder/LogicApp.json'
+
+stages:
+    - stage: DeployTest
+      displayName: 'Deploy to test'
+      condition: eq(variables['Build.SourceBranchName'], 'test')
+      variables:
+          - group: la-cons-common-test
+      jobs:
+          - job: Deploy
+            steps:
+                - task: AzureResourceManagerTemplateDeployment@3
+                  displayName: 'Deploy Logic App Test'
+                  inputs:
+                      deploymentScope: 'Resource Group'
+                      azureResourceManagerConnection: 'fs-int-cons-swe-common-cicd-level-4-test'
+                      subscriptionId: '$(subscriptionId)'
+                      action: 'Create Or Update Resource Group'
+                      resourceGroupName: '$(resourceGroup)'
+                      location: '$(location)'
+                      templateLocation: 'Linked artifact'
+                      csmFile: '$(templateFile)'
+                      csmParametersFile: 'fs-int-jernhusen-la-import-workorder/$(parametersFile)'
+                      deploymentMode: 'Incremental'
+
+    - stage: DeployProd
+      displayName: 'Deploy to prod'
+      condition: eq(variables['Build.SourceBranchName'], 'main')
+      variables:
+          - group: la-cons-common-prod
+      jobs:
+          - job: Deploy
+            steps:
+                - task: AzureResourceManagerTemplateDeployment@3
+                  displayName: 'Deploy Logic App Prod'
+                  inputs:
+                      deploymentScope: 'Resource Group'
+                      azureResourceManagerConnection: 'fs-int-cons-swe-common-cicd-level-4-prod'
+                      subscriptionId: '$(subscriptionId)'
+                      action: 'Create Or Update Resource Group'
+                      resourceGroupName: '$(resourceGroup)'
+                      location: '$(location)'
+                      templateLocation: 'Linked artifact'
+                      csmFile: '$(templateFile)'
+                      csmParametersFile: 'fs-int-jernhusen-la-import-workorder/$(parametersFile)'
+                      deploymentMode: 'Incremental'

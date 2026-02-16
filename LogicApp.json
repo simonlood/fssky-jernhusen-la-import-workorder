@@ -1,0 +1,1782 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workflows_fs_int_jernhusen_la_import_workorder_name": {
+      "defaultValue": "fs-int-jernhusen-la-import-workorder-test",
+      "type": "String"
+    },
+    "jernhusen_api_uri": {
+      "defaultValue": "https://test-j8.jernhusen.se/api/v2/workorder",
+      "type": "String"
+    },
+    "sites_fs_int_fa_validator_externalid": {
+      "defaultValue": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-ifs-rg-test/providers/Microsoft.Web/sites/fs-int-ifs-fa-validator-test",
+      "type": "String"
+    },
+    "workflows_fs_int_ifs_la_getcustomerinfo_externalid": {
+      "defaultValue": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-ifs-rg-test/providers/Microsoft.Logic/workflows/fs-int-ifs-la-getcustomerinfo-test",
+      "type": "String"
+    },
+    "sites_fs_int_ifs_fa_msgproducer_externalid": {
+      "defaultValue": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-ifs-rg-test/providers/Microsoft.Web/sites/fs-int-ifs-fa-msgproducer-test",
+      "type": "String"
+    },
+    "connections_azuretables_externalid": {
+      "defaultValue": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-common-rg-test/providers/Microsoft.Web/connections/azuretables-1",
+      "type": "String"
+    },
+    "connections_azuretables_id": {
+      "defaultValue": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/providers/Microsoft.Web/locations/swedencentral/managedApis/azuretables",
+      "type": "String"
+    },
+    "connections_azuretables_name": {
+      "defaultValue": "azuretables-1",
+      "type": "String"
+    },
+    "connections_azuretables_externalid_2": {
+      "defaultValue": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-common-rg-test/providers/Microsoft.Web/connections/azuretables-2",
+      "type": "String"
+    },
+    "connections_azuretables_id_2": {
+      "defaultValue": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/providers/Microsoft.Web/locations/swedencentral/managedApis/azuretables",
+      "type": "String"
+    },
+    "connections_azuretables_name_2": {
+      "defaultValue": "azuretables-2",
+      "type": "String"
+    },
+    "connections_keyvault_externalid": {
+      "defaultValue": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-common-rg-test/providers/Microsoft.Web/connections/keyvault",
+      "type": "String"
+    },
+    "connections_keyvault_id": {
+      "defaultValue": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/providers/Microsoft.Web/locations/swedencentral/managedApis/keyvault",
+      "type": "String"
+    },
+    "connections_keyvault_name": {
+      "defaultValue": "keyvault",
+      "type": "String"
+    }
+  },
+  "variables": {},
+  "resources": [
+    {
+      "type": "Microsoft.Logic/workflows",
+      "apiVersion": "2017-07-01",
+      "name": "[parameters('workflows_fs_int_jernhusen_la_import_workorder_name')]",
+      "location": "swedencentral",
+      "tags": {
+        "Evironment": "Test",
+        "app-id": "IT6B",
+        "criticality": "1-critical",
+        "deployed-by": "Norrin",
+        "deployment-type": "terraform",
+        "documentation": "https://ltjira.atlassian.net/wiki/spaces/FA/pages/3663331438/VDM+Summary+of+deployment+template",
+        "env-type": "test",
+        "owner": "simon.lood@l-t.se",
+        "sla": "24/7",
+        "technical-owner": "simon.lood@l-t.se"
+      },
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "state": "Enabled",
+        "definition": {
+          "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+          "contentVersion": "1.0.0.0",
+          "parameters": {
+            "$connections": {
+              "defaultValue": {},
+              "type": "Object"
+            }
+          },
+          "staticResults": {
+            "HTTP_Get_Work_Orders0": {
+              "status": "Succeeded",
+              "outputs": {
+                "body": [
+                  {
+                    "Agreement": null,
+                    "AlarmLevel": 0,
+                    "AlarmLevelID": "V",
+                    "AlarmLevelTitle": "Vit",
+                    "Apartment": null,
+                    "Building": {
+                      "BuildingDescription": "",
+                      "CadKey": "755950D9-F235-4D64-A38D-B7FC15A0CAD9",
+                      "EnvironmentalID": "",
+                      "EnvironmentalTitle": "",
+                      "ID": "31401",
+                      "Title": "Stockholm C Stationshus A+hus B/C",
+                      "guid": 4400098237
+                    },
+                    "BuildingCadKey": "755950D9-F235-4D64-A38D-B7FC15A0CAD9",
+                    "BuildingPart": null,
+                    "ChargeCode": {
+                      "ChargeType": 2,
+                      "ID": "02",
+                      "Title": "Debiteras Ej",
+                      "guid": 4400034440
+                    },
+                    "CloseWorkorderByRestAPIPossibleByReviewStatus": true,
+                    "CompletionDateTime": null,
+                    "CurrentOwnerSystemID": "LL",
+                    "CurrentOwnerSystemTitle": "Faciliate",
+                    "Customer": {
+                      "Attribute01ID": "",
+                      "ID": "1031",
+                      "Title": "JERNHUSEN AB",
+                      "guid": 4400048969
+                    },
+                    "CustomerNotificationEventType": 0,
+                    "CustomerNotificationEventTypeID": "-",
+                    "CustomerNotificationEventTypeTitle": "-",
+                    "EmergencyCost": 0,
+                    "ErrorCause": {
+                      "ID": "01",
+                      "Title": "Normalt slitage",
+                      "guid": 4400039542
+                    },
+                    "FixedPrice": 0,
+                    "Floor": null,
+                    "HasAgreement": false,
+                    "HasExtra": false,
+                    "HasFixedPrice": false,
+                    "ID": "000158034-00",
+                    "Installation": null,
+                    "InstallationFloorBlueprintCoordinateX": 0,
+                    "InstallationFloorBlueprintCoordinateY": 0,
+                    "InstallationType": {
+                      "BlueprintSymbolID": "",
+                      "ID": "SC2",
+                      "Title": "Byggnad utvändigt",
+                      "guid": 4400036333
+                    },
+                    "IsCreatedFromSimplifiedInspection": false,
+                    "IsExternal": false,
+                    "IsFireProtectionRelated": false,
+                    "IsImmidiatePurchase": false,
+                    "IsPreventiveMaintenanceGenerated": false,
+                    "Land": null,
+                    "LandPart": null,
+                    "Latitude": 59.3302195,
+                    "Longitude": 18.0594571,
+                    "Management": {
+                      "ID": "3044",
+                      "ManagementDescription": "",
+                      "Title": "Stockholms Centralstation",
+                      "VisitingAddress": "Centralplan 15",
+                      "guid": 4400095840
+                    },
+                    "MaterialExtraCost": 0,
+                    "MicroFeedback": 0,
+                    "MicroFeedbackCount": 0,
+                    "MicroFeedbackID": "Ej angiven",
+                    "Object": null,
+                    "OrderDateTime": "2022-02-03T11:17:01.99",
+                    "OrderingPerson": null,
+                    "OriginatingSystem": 0,
+                    "Performer": null,
+                    "Premises": null,
+                    "PreventiveMeasureExecutionDate": null,
+                    "PreventiveMeasureRoundOrder": 0,
+                    "Priority": {
+                      "ID": "2",
+                      "Title": "Normal",
+                      "guid": 4400221792
+                    },
+                    "Property": {
+                      "ID": "Stockholm Norrmalm 5:3 del av",
+                      "Title": "Stockholm Norrmalm 5:3 del av",
+                      "guid": 4400096817
+                    },
+                    "ReadyDateTime": "2022-02-04T11:17:01.99",
+                    "ReceiptType": 0,
+                    "ReceiptTypeID": "E-post",
+                    "ReceiptTypeTitle": "E-post",
+                    "ReminderCounter": 0,
+                    "ReportedErrorCause": null,
+                    "RestTitle": ". Vajer har släppt till rullport vid lastintag hus-c.",
+                    "ReviewDescriptionUpdateByRestAPIPossible": false,
+                    "ReviewStatus": 0,
+                    "RiskClass": null,
+                    "Room": null,
+                    "Round": null,
+                    "SelfInspectionType": null,
+                    "ServiceUnit": {
+                      "AllowServiceArticlesOnWorkorder": false,
+                      "AllowStoresArticlesOnWorkorder": true,
+                      "ID": "DRIFT",
+                      "MatchReadyDateTimeFromBookableArticles": false,
+                      "Title": "Fastighetsdrift",
+                      "guid": 4400000008
+                    },
+                    "SimpleRisk": 0,
+                    "SimpleRiskExists": 0,
+                    "Supplier": null,
+                    "TaskFlowNodeGUID": null,
+                    "TaskNode": null,
+                    "TimeNormalCost": 0,
+                    "TimeNormalTotal": 0,
+                    "TimeQualifiedOvertimeCost": 0,
+                    "TimeQualifiedOvertimeTotal": 0,
+                    "TimeSimpleOvertimeCost": 0,
+                    "TimeSimpleOvertimeTotal": 0,
+                    "TimeTotal": 0,
+                    "TimeTravelCost": 0,
+                    "TimeTravelTotal": 0,
+                    "Title": ". Vajer har släppt till rullport vid lastintag hus-c.",
+                    "TotalCost": 0,
+                    "TotalCostWithSurcharge": 0,
+                    "WorkCost": 0,
+                    "WorkExtraCost": 0,
+                    "WorkType": {
+                      "ID": "ToS",
+                      "Title": "Tillsyn och skötsel",
+                      "guid": 4400037205
+                    },
+                    "Workgroup": {
+                      "Email": "",
+                      "ID": "01",
+                      "Telephone": "",
+                      "Title": "Ent drift (L&T)",
+                      "guid": 4400034474
+                    },
+                    "WorkorderDescriptionPlain": ". Vajer har släppt till rullport vid lastintag hus-c.",
+                    "WorkorderNumber": 158034,
+                    "WorkorderProject": null,
+                    "WorkorderSerialNumber": 0,
+                    "WorkorderStatus": 0,
+                    "WorkorderStatusTitle": "Aktiv",
+                    "Workstatus": null,
+                    "createDate": "2022-02-03T11:18:18.39",
+                    "createUserGUID": 4400087967,
+                    "createUserID": "lou-ann.nystrom@avarnsecurity.com",
+                    "guid": 4410514742,
+                    "modifyDate": "2022-02-03T11:18:19.72",
+                    "modifyUserGUID": 4400087967,
+                    "modifyUserID": "lou-ann.nystrom@avarnsecurity.com",
+                    "workorderchecklistpoint": null,
+                    "workorderservicearticles": null,
+                    "workorderserviceattributes": null,
+                    "workorderstoresarticles": null,
+                    "worktime": null
+                  },
+                  {
+                    "Agreement": null,
+                    "AlarmLevel": 0,
+                    "AlarmLevelID": "V",
+                    "AlarmLevelTitle": "Vit",
+                    "Apartment": null,
+                    "Building": {
+                      "BuildingDescription": "",
+                      "CadKey": "0CC658FA-1DC3-4954-932E-B719E6BAFEC7",
+                      "EnvironmentalID": "",
+                      "EnvironmentalTitle": "",
+                      "ID": "43011",
+                      "Title": "Örebro Norra verkstaden",
+                      "guid": 4400097901
+                    },
+                    "BuildingCadKey": "0CC658FA-1DC3-4954-932E-B719E6BAFEC7",
+                    "BuildingPart": null,
+                    "ChargeCode": {
+                      "ChargeType": 2,
+                      "ID": "02",
+                      "Title": "Debiteras Ej",
+                      "guid": 4400034440
+                    },
+                    "CloseWorkorderByRestAPIPossibleByReviewStatus": true,
+                    "CompletionDateTime": null,
+                    "ContactEmail": "jonas.ofwerstrom@euromaint.com",
+                    "ContactPerson": "Jonas Öfwerström",
+                    "CurrentOwnerSystemID": "LL",
+                    "CurrentOwnerSystemTitle": "Faciliate",
+                    "Customer": {
+                      "Attribute01ID": "",
+                      "ID": "4075",
+                      "Title": "EuroMaint Components and Materials AB",
+                      "guid": 4400051335
+                    },
+                    "CustomerNotificationEventType": 0,
+                    "CustomerNotificationEventTypeID": "-",
+                    "CustomerNotificationEventTypeTitle": "-",
+                    "EmergencyCost": 0,
+                    "ErrorCause": {
+                      "ID": "01",
+                      "Title": "Normalt slitage",
+                      "guid": 4400039542
+                    },
+                    "FixedPrice": 0,
+                    "Floor": null,
+                    "HasAgreement": false,
+                    "HasExtra": false,
+                    "HasFixedPrice": false,
+                    "ID": "000158033-00",
+                    "Installation": null,
+                    "InstallationFloorBlueprintCoordinateX": 0,
+                    "InstallationFloorBlueprintCoordinateY": 0,
+                    "InstallationType": {
+                      "BlueprintSymbolID": "",
+                      "ID": "SC4",
+                      "Title": "VA-, VVS-, Kyl- och processmediesystem",
+                      "guid": 4400036359
+                    },
+                    "IsCreatedFromSimplifiedInspection": false,
+                    "IsExternal": false,
+                    "IsFireProtectionRelated": false,
+                    "IsImmidiatePurchase": false,
+                    "IsPreventiveMaintenanceGenerated": false,
+                    "Land": null,
+                    "LandPart": null,
+                    "Latitude": 59.2756726,
+                    "Longitude": 15.2329718,
+                    "Management": {
+                      "ID": "3072",
+                      "ManagementDescription": "",
+                      "Title": "Örebro CV Depå",
+                      "VisitingAddress": "Södra Grevrosengatan 1",
+                      "guid": 4400095670
+                    },
+                    "MaterialExtraCost": 0,
+                    "MicroFeedback": 0,
+                    "MicroFeedbackCount": 0,
+                    "MicroFeedbackID": "Ej angiven",
+                    "Object": null,
+                    "OrderDateTime": "2022-02-03T11:13:59.387",
+                    "OrderingPerson": null,
+                    "OriginatingSystem": 0,
+                    "Performer": null,
+                    "Premises": null,
+                    "PreventiveMeasureExecutionDate": null,
+                    "PreventiveMeasureRoundOrder": 0,
+                    "Priority": {
+                      "ID": "2",
+                      "Title": "Normal",
+                      "guid": 4400221792
+                    },
+                    "Property": {
+                      "ID": "Örebro Olaus Petri 3:233 del av",
+                      "Title": "Örebro Olaus Petri 3:233 del av",
+                      "guid": 4400096693
+                    },
+                    "ReadyDateTime": "2022-02-04T11:13:59.387",
+                    "ReceiptEmail": "jonas.ofwerstrom@euromaint.com",
+                    "ReceiptType": 0,
+                    "ReceiptTypeID": "E-post",
+                    "ReceiptTypeTitle": "E-post",
+                    "ReminderCounter": 0,
+                    "ReportedErrorCause": null,
+                    "RestTitle": "Hej,",
+                    "ReviewDescriptionUpdateByRestAPIPossible": false,
+                    "ReviewStatus": 0,
+                    "RiskClass": null,
+                    "Room": null,
+                    "Round": null,
+                    "SelfInspectionType": null,
+                    "ServiceUnit": {
+                      "AllowServiceArticlesOnWorkorder": false,
+                      "AllowStoresArticlesOnWorkorder": true,
+                      "ID": "DRIFT",
+                      "MatchReadyDateTimeFromBookableArticles": false,
+                      "Title": "Fastighetsdrift",
+                      "guid": 4400000008
+                    },
+                    "SimpleRisk": 0,
+                    "SimpleRiskExists": 0,
+                    "Supplier": null,
+                    "TaskFlowNodeGUID": null,
+                    "TaskNode": null,
+                    "TimeNormalCost": 0,
+                    "TimeNormalTotal": 0,
+                    "TimeQualifiedOvertimeCost": 0,
+                    "TimeQualifiedOvertimeTotal": 0,
+                    "TimeSimpleOvertimeCost": 0,
+                    "TimeSimpleOvertimeTotal": 0,
+                    "TimeTotal": 0,
+                    "TimeTravelCost": 0,
+                    "TimeTravelTotal": 0,
+                    "Title": "Hej,",
+                    "TotalCost": 0,
+                    "TotalCostWithSurcharge": 0,
+                    "WorkCost": 0,
+                    "WorkExtraCost": 0,
+                    "WorkType": {
+                      "ID": "Fel",
+                      "Title": "Felanmälan",
+                      "guid": 4400037187
+                    },
+                    "Workgroup": {
+                      "Email": "",
+                      "ID": "01",
+                      "Telephone": "",
+                      "Title": "Ent drift (L&T)",
+                      "guid": 4400034474
+                    },
+                    "WorkorderDescriptionPlain": "Hej,\r\n\r\nHus 43011/8 Har 1st element i damernas omkl.rum som det ibland låter rinnande ljud i. Kanske behöver luftas?\r\n\r\nSamordningsansvarig Pär Rosqvist\r\n\r\nMed vänliga hälsningar \r\n\r\nJonas Öfwerström\r\nEuroMaint Components and Materials AB\r\nAnläggningsförvaltare\r\nAnläggningsunderhåll/AE Örebro\r\nCV-Gatan 28A\r\n703 62 Örebro \r\nSverige\r\nMobil: +46 (0)764955300\r\nE-post: jonas.ofwerstrom@euromaint.com",
+                    "WorkorderNumber": 158033,
+                    "WorkorderProject": null,
+                    "WorkorderSerialNumber": 0,
+                    "WorkorderStatus": 0,
+                    "WorkorderStatusTitle": "Aktiv",
+                    "Workstatus": null,
+                    "createDate": "2022-02-03T11:16:52.28",
+                    "createUserGUID": 4400087967,
+                    "createUserID": "lou-ann.nystrom@avarnsecurity.com",
+                    "guid": 4410514605,
+                    "modifyDate": "2022-02-03T11:16:53.63",
+                    "modifyUserGUID": 4400087967,
+                    "modifyUserID": "lou-ann.nystrom@avarnsecurity.com",
+                    "workorderchecklistpoint": null,
+                    "workorderservicearticles": null,
+                    "workorderserviceattributes": null,
+                    "workorderstoresarticles": null,
+                    "worktime": null
+                  },
+                  {
+                    "Agreement": null,
+                    "AlarmLevel": 0,
+                    "AlarmLevelID": "V",
+                    "AlarmLevelTitle": "Vit",
+                    "Apartment": null,
+                    "Building": {
+                      "BuildingDescription": "",
+                      "CadKey": "C3F8A1B6-6659-4100-8B3C-F27AF7FAEBCB",
+                      "EnvironmentalID": "",
+                      "EnvironmentalTitle": "",
+                      "ID": "26602",
+                      "Title": "Sävenäs Underhållsverkstad",
+                      "guid": 4400098033
+                    },
+                    "BuildingCadKey": "C3F8A1B6-6659-4100-8B3C-F27AF7FAEBCB",
+                    "BuildingPart": null,
+                    "ChargeCode": {
+                      "ChargeType": 2,
+                      "ID": "02",
+                      "Title": "Debiteras Ej",
+                      "guid": 4400034440
+                    },
+                    "CloseWorkorderByRestAPIPossibleByReviewStatus": true,
+                    "CompletionDateTime": null,
+                    "ContactPerson": "Jonatan (Alstrom)",
+                    "ContactTelephone": "0724444884",
+                    "CurrentOwnerSystemID": "LL",
+                    "CurrentOwnerSystemTitle": "Faciliate",
+                    "Customer": {
+                      "Attribute01ID": "",
+                      "ID": "1031",
+                      "Title": "JERNHUSEN AB",
+                      "guid": 4400048969
+                    },
+                    "CustomerNotificationEventType": 0,
+                    "CustomerNotificationEventTypeID": "-",
+                    "CustomerNotificationEventTypeTitle": "-",
+                    "EmergencyCost": 0,
+                    "ErrorCause": {
+                      "ID": "01",
+                      "Title": "Normalt slitage",
+                      "guid": 4400039542
+                    },
+                    "FixedPrice": 0,
+                    "Floor": null,
+                    "HasAgreement": false,
+                    "HasExtra": false,
+                    "HasFixedPrice": false,
+                    "ID": "000158032-00",
+                    "Installation": null,
+                    "InstallationFloorBlueprintCoordinateX": 0,
+                    "InstallationFloorBlueprintCoordinateY": 0,
+                    "InstallationType": {
+                      "BlueprintSymbolID": "",
+                      "ID": "SC2.3",
+                      "Title": "Entréer, portar m.m.",
+                      "guid": 4400036338
+                    },
+                    "IsCreatedFromSimplifiedInspection": false,
+                    "IsExternal": false,
+                    "IsFireProtectionRelated": false,
+                    "IsImmidiatePurchase": false,
+                    "IsPreventiveMaintenanceGenerated": false,
+                    "Land": null,
+                    "LandPart": null,
+                    "Latitude": 57.725322,
+                    "Longitude": 12.0161462,
+                    "Management": {
+                      "ID": "2045",
+                      "ManagementDescription": "",
+                      "Title": "Göteborg Sävenäs Depå",
+                      "VisitingAddress": "von Utfallsgatan 1",
+                      "guid": 4400095736
+                    },
+                    "MaterialExtraCost": 0,
+                    "MicroFeedback": 0,
+                    "MicroFeedbackCount": 0,
+                    "MicroFeedbackID": "Ej angiven",
+                    "Object": null,
+                    "OrderDateTime": "2022-02-03T10:29:23.6",
+                    "OrderingPerson": null,
+                    "OriginatingSystem": 0,
+                    "Performer": null,
+                    "Premises": null,
+                    "PreventiveMeasureExecutionDate": null,
+                    "PreventiveMeasureRoundOrder": 0,
+                    "Priority": {
+                      "ID": "2",
+                      "Title": "Normal",
+                      "guid": 4400221792
+                    },
+                    "Property": {
+                      "ID": "Göteborg Sävenäs 747:208 del av",
+                      "Title": "Göteborg Sävenäs 747:208 del av",
+                      "guid": 4400096829
+                    },
+                    "ReadyDateTime": "2022-02-04T10:29:23.6",
+                    "ReceiptType": 0,
+                    "ReceiptTypeID": "E-post",
+                    "ReceiptTypeTitle": "E-post",
+                    "ReminderCounter": 0,
+                    "ReportedErrorCause": null,
+                    "RestTitle": "06 grinden sönder, kortläsare fungerar ej",
+                    "ReviewDescriptionUpdateByRestAPIPossible": false,
+                    "ReviewStatus": 0,
+                    "RiskClass": null,
+                    "Room": null,
+                    "Round": null,
+                    "SelfInspectionType": null,
+                    "ServiceUnit": {
+                      "AllowServiceArticlesOnWorkorder": false,
+                      "AllowStoresArticlesOnWorkorder": true,
+                      "ID": "DRIFT",
+                      "MatchReadyDateTimeFromBookableArticles": false,
+                      "Title": "Fastighetsdrift",
+                      "guid": 4400000008
+                    },
+                    "SimpleRisk": 0,
+                    "SimpleRiskExists": 0,
+                    "Supplier": null,
+                    "TaskFlowNodeGUID": null,
+                    "TaskNode": null,
+                    "TimeNormalCost": 0,
+                    "TimeNormalTotal": 0,
+                    "TimeQualifiedOvertimeCost": 0,
+                    "TimeQualifiedOvertimeTotal": 0,
+                    "TimeSimpleOvertimeCost": 0,
+                    "TimeSimpleOvertimeTotal": 0,
+                    "TimeTotal": 0,
+                    "TimeTravelCost": 0,
+                    "TimeTravelTotal": 0,
+                    "Title": "06 grinden sönder, kortläsare fungerar ej",
+                    "TotalCost": 0,
+                    "TotalCostWithSurcharge": 0,
+                    "WorkCost": 0,
+                    "WorkExtraCost": 0,
+                    "WorkType": {
+                      "ID": "Fel",
+                      "Title": "Felanmälan",
+                      "guid": 4400037187
+                    },
+                    "Workgroup": {
+                      "Email": "",
+                      "ID": "01",
+                      "Telephone": "",
+                      "Title": "Ent drift (L&T)",
+                      "guid": 4400034474
+                    },
+                    "WorkorderDescriptionPlain": "06 grinden sönder, kortläsare fungerar ej",
+                    "WorkorderNumber": 158032,
+                    "WorkorderProject": null,
+                    "WorkorderSerialNumber": 0,
+                    "WorkorderStatus": 0,
+                    "WorkorderStatusTitle": "Aktiv",
+                    "Workstatus": null,
+                    "createDate": "2022-02-03T11:13:38.39",
+                    "createUserGUID": 4400087967,
+                    "createUserID": "lou-ann.nystrom@avarnsecurity.com",
+                    "guid": 4410508493,
+                    "modifyDate": "2022-02-03T11:13:39.82",
+                    "modifyUserGUID": 4400087967,
+                    "modifyUserID": "lou-ann.nystrom@avarnsecurity.com",
+                    "workorderchecklistpoint": null,
+                    "workorderservicearticles": null,
+                    "workorderserviceattributes": null,
+                    "workorderstoresarticles": null,
+                    "worktime": null
+                  },
+                  {
+                    "Agreement": null,
+                    "AlarmLevel": 1,
+                    "AlarmLevelID": "G",
+                    "AlarmLevelTitle": "Grön",
+                    "Apartment": null,
+                    "Building": {
+                      "BuildingDescription": "",
+                      "CadKey": "F20F3B9B-577E-4772-826A-4E10600890DE",
+                      "EnvironmentalID": "",
+                      "EnvironmentalTitle": "",
+                      "ID": "11001",
+                      "Title": "Malmö Stationshus",
+                      "guid": 4400097837
+                    },
+                    "BuildingCadKey": "F20F3B9B-577E-4772-826A-4E10600890DE",
+                    "BuildingPart": null,
+                    "ChargeCode": {
+                      "ChargeType": 2,
+                      "ID": "02",
+                      "Title": "Debiteras Ej",
+                      "guid": 4400034440
+                    },
+                    "CloseWorkorderByRestAPIPossibleByReviewStatus": true,
+                    "CompletionDateTime": null,
+                    "CurrentOwnerSystemID": "PL",
+                    "CurrentOwnerSystemTitle": "Pocketlord",
+                    "Customer": {
+                      "Attribute01ID": "",
+                      "ID": "1031",
+                      "Title": "JERNHUSEN AB",
+                      "guid": 4400048969
+                    },
+                    "CustomerNotificationEventType": 0,
+                    "CustomerNotificationEventTypeID": "-",
+                    "CustomerNotificationEventTypeTitle": "-",
+                    "EmergencyCost": 0,
+                    "ErrorCause": null,
+                    "FixedPrice": 0,
+                    "Floor": null,
+                    "HasAgreement": false,
+                    "HasExtra": false,
+                    "HasFixedPrice": false,
+                    "ID": "000158028-00",
+                    "Installation": null,
+                    "InstallationFloorBlueprintCoordinateX": 0,
+                    "InstallationFloorBlueprintCoordinateY": 0,
+                    "InstallationType": {
+                      "BlueprintSymbolID": "",
+                      "ID": "SC1",
+                      "Title": "Styr- och övervakningssystem",
+                      "guid": 4400036329
+                    },
+                    "IsCreatedFromSimplifiedInspection": false,
+                    "IsExternal": false,
+                    "IsFireProtectionRelated": false,
+                    "IsImmidiatePurchase": false,
+                    "IsPreventiveMaintenanceGenerated": false,
+                    "Land": null,
+                    "LandPart": null,
+                    "Latitude": 55.6084465,
+                    "Longitude": 12.9995107,
+                    "Management": {
+                      "ID": "1028",
+                      "ManagementDescription": "",
+                      "Title": "Malmö Centralstation",
+                      "VisitingAddress": "Centralplan",
+                      "guid": 4400095632
+                    },
+                    "MaterialExtraCost": 0,
+                    "MicroFeedback": 0,
+                    "MicroFeedbackCount": 0,
+                    "MicroFeedbackID": "Ej angiven",
+                    "Object": null,
+                    "OrderDateTime": "2022-02-03T11:09:57.68",
+                    "OrderingPerson": null,
+                    "OriginatingSystem": 2,
+                    "Performer": {
+                      "Email": "linus.henriksson@l-t.se",
+                      "ID": "LOT_9916",
+                      "Title": "Linus Henriksson",
+                      "guid": 4400047704
+                    },
+                    "Premises": null,
+                    "PreventiveMeasureExecutionDate": null,
+                    "PreventiveMeasureRoundOrder": 0,
+                    "Priority": {
+                      "ID": "2",
+                      "Title": "Normal",
+                      "guid": 4400221792
+                    },
+                    "Property": {
+                      "ID": "Malmö Innerstaden 31:10",
+                      "Title": "Malmö Innerstaden 31:10",
+                      "guid": 4400096731
+                    },
+                    "ReadyDateTime": "2022-02-04T11:09:57.68",
+                    "ReceiptType": 0,
+                    "ReceiptTypeID": "E-post",
+                    "ReceiptTypeTitle": "E-post",
+                    "ReminderCounter": 0,
+                    "ReportedErrorCause": null,
+                    "RestTitle": "IO modul 17 ur funktion.",
+                    "ReviewDescriptionUpdateByRestAPIPossible": false,
+                    "ReviewStatus": 0,
+                    "RiskClass": null,
+                    "Room": null,
+                    "Round": null,
+                    "SelfInspectionType": null,
+                    "ServiceUnit": {
+                      "AllowServiceArticlesOnWorkorder": false,
+                      "AllowStoresArticlesOnWorkorder": true,
+                      "ID": "DRIFT",
+                      "MatchReadyDateTimeFromBookableArticles": false,
+                      "Title": "Fastighetsdrift",
+                      "guid": 4400000008
+                    },
+                    "SimpleRisk": 0,
+                    "SimpleRiskExists": 0,
+                    "Supplier": null,
+                    "TaskFlowNodeGUID": null,
+                    "TaskNode": null,
+                    "TimeNormalCost": 0,
+                    "TimeNormalTotal": 0,
+                    "TimeQualifiedOvertimeCost": 0,
+                    "TimeQualifiedOvertimeTotal": 0,
+                    "TimeSimpleOvertimeCost": 0,
+                    "TimeSimpleOvertimeTotal": 0,
+                    "TimeTotal": 0,
+                    "TimeTravelCost": 0,
+                    "TimeTravelTotal": 0,
+                    "Title": "IO modul 17 ur funktion.",
+                    "TotalCost": 0,
+                    "TotalCostWithSurcharge": 0,
+                    "WorkCost": 0,
+                    "WorkExtraCost": 0,
+                    "WorkType": {
+                      "ID": "AO ToS",
+                      "Title": "Arbetsorder skapad från anmärkning",
+                      "guid": 4400037182
+                    },
+                    "Workgroup": {
+                      "Email": "",
+                      "ID": "01",
+                      "Telephone": "",
+                      "Title": "Ent drift (L&T)",
+                      "guid": 4400034474
+                    },
+                    "WorkorderDescriptionPlain": "IO modul 17 ur funktion.",
+                    "WorkorderMeasurePlain": "Kontaktar Nordomatic för åtgärd.",
+                    "WorkorderNumber": 158028,
+                    "WorkorderProject": null,
+                    "WorkorderSerialNumber": 0,
+                    "WorkorderStatus": 0,
+                    "WorkorderStatusTitle": "Aktiv",
+                    "Workstatus": {
+                      "AllowEdit": false,
+                      "DoNotSendReceipt": false,
+                      "ID": "S",
+                      "Title": "Startat",
+                      "guid": 4400037159
+                    },
+                    "createDate": "2022-02-03T11:09:58.99",
+                    "createUserGUID": 4400087875,
+                    "createUserID": "linus.henriksson@l-t.se",
+                    "guid": 4410509973,
+                    "modifyDate": "2022-02-03T11:10:26.83",
+                    "modifyUserGUID": 4400087875,
+                    "modifyUserID": "linus.henriksson@l-t.se",
+                    "workorderchecklistpoint": null,
+                    "workorderservicearticles": null,
+                    "workorderserviceattributes": null,
+                    "workorderstoresarticles": null,
+                    "worktime": null
+                  },
+                  {
+                    "Agreement": null,
+                    "AlarmLevel": 0,
+                    "AlarmLevelID": "V",
+                    "AlarmLevelTitle": "Vit",
+                    "Apartment": null,
+                    "Building": {
+                      "BuildingDescription": "",
+                      "CadKey": "37DC1934-568B-4E38-9FD1-DD61ED62A72A",
+                      "EnvironmentalID": "",
+                      "EnvironmentalTitle": "",
+                      "ID": "44037",
+                      "Title": "Hallsberg Rbg Vagnverkstad",
+                      "guid": 4400098279
+                    },
+                    "BuildingCadKey": "37DC1934-568B-4E38-9FD1-DD61ED62A72A",
+                    "BuildingPart": null,
+                    "ChargeCode": {
+                      "ChargeType": 2,
+                      "ID": "02",
+                      "Title": "Debiteras Ej",
+                      "guid": 4400034440
+                    },
+                    "CloseWorkorderByRestAPIPossibleByReviewStatus": true,
+                    "CompletionDateTime": null,
+                    "ContactEmail": "daniel.gevert@swemaint.se",
+                    "ContactPerson": "Daniel Gevert",
+                    "CurrentOwnerSystemID": "LL",
+                    "CurrentOwnerSystemTitle": "Faciliate",
+                    "Customer": {
+                      "Attribute01ID": "",
+                      "ID": "2756",
+                      "Title": "SWEMAINT AB",
+                      "guid": 4400049545
+                    },
+                    "CustomerNotificationEventType": 0,
+                    "CustomerNotificationEventTypeID": "-",
+                    "CustomerNotificationEventTypeTitle": "-",
+                    "EmergencyCost": 0,
+                    "ErrorCause": {
+                      "ID": "01",
+                      "Title": "Normalt slitage",
+                      "guid": 4400039542
+                    },
+                    "FixedPrice": 0,
+                    "Floor": null,
+                    "HasAgreement": false,
+                    "HasExtra": false,
+                    "HasFixedPrice": false,
+                    "ID": "000158027-00",
+                    "Installation": null,
+                    "InstallationFloorBlueprintCoordinateX": 0,
+                    "InstallationFloorBlueprintCoordinateY": 0,
+                    "InstallationType": {
+                      "BlueprintSymbolID": "",
+                      "ID": "SC2.3",
+                      "Title": "Entréer, portar m.m.",
+                      "guid": 4400036338
+                    },
+                    "IsCreatedFromSimplifiedInspection": false,
+                    "IsExternal": false,
+                    "IsFireProtectionRelated": false,
+                    "IsImmidiatePurchase": false,
+                    "IsPreventiveMaintenanceGenerated": false,
+                    "Land": null,
+                    "LandPart": null,
+                    "Latitude": 59.0609243,
+                    "Longitude": 15.062384,
+                    "Management": {
+                      "ID": "3244",
+                      "ManagementDescription": "",
+                      "Title": "Hallsberg Vagnverkstad",
+                      "VisitingAddress": "Rangergatan",
+                      "guid": 4400095880
+                    },
+                    "MaterialExtraCost": 0,
+                    "MicroFeedback": 0,
+                    "MicroFeedbackCount": 0,
+                    "MicroFeedbackID": "Ej angiven",
+                    "Object": null,
+                    "OrderDateTime": "2022-02-03T11:08:01.813",
+                    "OrderingPerson": null,
+                    "OriginatingSystem": 0,
+                    "Performer": null,
+                    "Premises": null,
+                    "PreventiveMeasureExecutionDate": null,
+                    "PreventiveMeasureRoundOrder": 0,
+                    "Priority": {
+                      "ID": "2",
+                      "Title": "Normal",
+                      "guid": 4400221792
+                    },
+                    "Property": {
+                      "ID": "Hallsberg Hallsberg 5:6",
+                      "Title": "Hallsberg Hallsberg 5:6",
+                      "guid": 4400097294
+                    },
+                    "ReadyDateTime": "2022-02-04T11:08:01.813",
+                    "ReceiptEmail": "daniel.gevert@swemaint.se",
+                    "ReceiptType": 0,
+                    "ReceiptTypeID": "E-post",
+                    "ReceiptTypeTitle": "E-post",
+                    "ReminderCounter": 0,
+                    "ReportedErrorCause": null,
+                    "RestTitle": "Dörr stängare och dörr stopp på ingången till verkstaden fungerar inte",
+                    "ReviewDescriptionUpdateByRestAPIPossible": false,
+                    "ReviewStatus": 0,
+                    "RiskClass": null,
+                    "Room": null,
+                    "Round": null,
+                    "SelfInspectionType": null,
+                    "ServiceUnit": {
+                      "AllowServiceArticlesOnWorkorder": false,
+                      "AllowStoresArticlesOnWorkorder": true,
+                      "ID": "DRIFT",
+                      "MatchReadyDateTimeFromBookableArticles": false,
+                      "Title": "Fastighetsdrift",
+                      "guid": 4400000008
+                    },
+                    "SimpleRisk": 0,
+                    "SimpleRiskExists": 0,
+                    "Supplier": null,
+                    "TaskFlowNodeGUID": null,
+                    "TaskNode": null,
+                    "TimeNormalCost": 0,
+                    "TimeNormalTotal": 0,
+                    "TimeQualifiedOvertimeCost": 0,
+                    "TimeQualifiedOvertimeTotal": 0,
+                    "TimeSimpleOvertimeCost": 0,
+                    "TimeSimpleOvertimeTotal": 0,
+                    "TimeTotal": 0,
+                    "TimeTravelCost": 0,
+                    "TimeTravelTotal": 0,
+                    "Title": "Dörr stängare och dörr stopp på ingången till verkstaden fungerar inte",
+                    "TotalCost": 0,
+                    "TotalCostWithSurcharge": 0,
+                    "WorkCost": 0,
+                    "WorkExtraCost": 0,
+                    "WorkType": {
+                      "ID": "Fel",
+                      "Title": "Felanmälan",
+                      "guid": 4400037187
+                    },
+                    "Workgroup": {
+                      "Email": "",
+                      "ID": "01",
+                      "Telephone": "",
+                      "Title": "Ent drift (L&T)",
+                      "guid": 4400034474
+                    },
+                    "WorkorderDescriptionPlain": "Dörr stängare och dörr stopp på ingången till verkstaden fungerar inte",
+                    "WorkorderNumber": 158027,
+                    "WorkorderProject": null,
+                    "WorkorderSerialNumber": 0,
+                    "WorkorderStatus": 0,
+                    "WorkorderStatusTitle": "Aktiv",
+                    "Workstatus": null,
+                    "createDate": "2022-02-03T11:10:01.95",
+                    "createUserGUID": 4400087967,
+                    "createUserID": "lou-ann.nystrom@avarnsecurity.com",
+                    "guid": 4410514235,
+                    "modifyDate": "2022-02-03T11:10:03.26",
+                    "modifyUserGUID": 4400087967,
+                    "modifyUserID": "lou-ann.nystrom@avarnsecurity.com",
+                    "workorderchecklistpoint": null,
+                    "workorderservicearticles": null,
+                    "workorderserviceattributes": null,
+                    "workorderstoresarticles": null,
+                    "worktime": null
+                  }
+                ],
+                "headers": {},
+                "statusCode": "OK"
+              },
+              "hasDelegate": false
+            }
+          },
+          "triggers": {
+            "Recurrence": {
+              "recurrence": {
+                "frequency": "Minute",
+                "interval": 5,
+                "timeZone": "W. Europe Standard Time",
+                "startTime": "2025-11-22T00:00:00Z"
+              },
+              "evaluatedRecurrence": {
+                "frequency": "Minute",
+                "interval": 5,
+                "timeZone": "W. Europe Standard Time",
+                "startTime": "2025-11-22T00:00:00Z"
+              },
+              "type": "Recurrence"
+            }
+          },
+          "actions": {
+            "For_each": {
+              "foreach": "@body('HTTP_Get_Work_Orders')",
+              "actions": {
+                "Condition_Work_Order_Does_Not_Exists": {
+                  "actions": {
+                    "Compose_Update_Work_Order_": {
+                      "runAfter": {
+                        "ValidateCreateWorkOrder": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": {
+                        "CAffkod": "@if(less(length(coalesce(items('For_each')?['InstallationType']?['ID'], '')), 2), null, items('For_each')?['InstallationType']?['ID'])",
+                        "Objstate": "RELEASED",
+                        "ReportedBy": "AZURJERN",
+                        "OriginatingSystemId": "@items('For_each')?['ID']",
+                        "PerformedWork": "@items('For_each')?['WorkorderMeasurePlain']"
+                      }
+                    },
+                    "Compose_Create_Work_Order": {
+                      "runAfter": {
+                        "Filter_EquipmentObject": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Compose",
+                      "inputs": {
+                        "Contact": "@if(empty(items('For_each')?['ContactPerson']), '.', items('For_each')?['ContactPerson'])",
+                        "CustomerNo": "@coalesce(\r\n    first(sort(body('Filter_EquipmentObject'), 'Cf_Sort_Order'))?['identity'],\r\n    body('Ifs-Import-LA-GetCustomerInfo')?['ServiceContract'][0]?['CustomerNo']\r\n)",
+                        "EMail": "@items('For_each')?['ContactEmail']",
+                        "ErrCauseLo": "@items('For_each')?['WorkorderMeasureHiddenPlain']",
+                        "ErrDescr": "@{items('For_each')?['ID']} @{items('For_each')?['WorkorderDescriptionPlain']}",
+                        "ErrDescrLo": "@{items('For_each')?['ID']} @{items('For_each')?['WorkorderDescriptionPlain']}",
+                        "MchCode": "@body('Ifs-Import-LA-GetCustomerInfo')?['FunctionalObject'][0]?['MchCode']",
+                        "OriginatingSystemId": "@items('For_each')?['ID']",
+                        "PerformedWork": "@items('For_each')?['WorkorderMeasurePlain']",
+                        "PhoneNo": "@if(empty(items('For_each')?['ContactTelephone']), '.', items('For_each')?['ContactTelephone'])",
+                        "PriorityId": "@variables('PriorityId')",
+                        "ReferenceNo": "@items('For_each')?['ID']",
+                        "WorkTypeId": "@variables('WorkTypeId')",
+                        "ResourceId": "@if(contains(coalesce(items('For_each')?['Performer']?['ID'], ''), 'LOT_'), trim(replace(coalesce(items('For_each')?['Performer']?['ID'], ''), 'LOT_', '')), '')",
+                        "Contract": "@body('Ifs-Import-LA-GetCustomerInfo')?['FunctionalObject'][0]?['Contract']",
+                        "MchCodeContract": "@body('Ifs-Import-LA-GetCustomerInfo')?['FunctionalObject'][0]?['Contract']",
+                        "OrgCode": "@body('Ifs-Import-LA-GetCustomerInfo')?['FunctionalObject'][0]?['GroupId']",
+                        "ContractId": "@body('Ifs-Import-LA-GetCustomerInfo')?['ServiceContract'][0]?['ContractId']",
+                        "LineNo": "@body('Ifs-Import-LA-GetCustomerInfo')?['ServiceContract'][0]?['LineNo']",
+                        "RegDate": "@convertTimeZone(utcNow(), 'UTC', 'W. Europe Standard Time', 'yyyy-MM-ddTHH:mm:ss')",
+                        "ReportedBy": "AZURJERN"
+                      }
+                    },
+                    "Scope_Customer_Mappings": {
+                      "actions": {
+                        "Switch_Map_Priority": {
+                          "cases": {
+                            "1": {
+                              "case": "1",
+                              "actions": {
+                                "Set_Prio_1": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "PriorityId",
+                                    "value": "1"
+                                  }
+                                }
+                              }
+                            },
+                            "2": {
+                              "case": "2",
+                              "actions": {
+                                "Set_Prio_2": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "PriorityId",
+                                    "value": "2"
+                                  }
+                                }
+                              }
+                            },
+                            "3": {
+                              "case": "3",
+                              "actions": {
+                                "Set_Prio_3": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "PriorityId",
+                                    "value": "3"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "default": {
+                            "actions": {
+                              "Set_Prio_Default": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "PriorityId",
+                                  "value": "3"
+                                }
+                              }
+                            }
+                          },
+                          "expression": "@coalesce(items('For_each')?['Priority']?['ID'], '2')",
+                          "type": "Switch"
+                        },
+                        "Switch_Map_WorkTypeId": {
+                          "runAfter": {
+                            "Switch_Map_Priority": [
+                              "Succeeded"
+                            ]
+                          },
+                          "cases": {
+                            "BA": {
+                              "case": "Ba",
+                              "actions": {
+                                "Set_WorkTypeId_A": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "WorkTypeId",
+                                    "value": "A"
+                                  }
+                                }
+                              }
+                            },
+                            "BEST": {
+                              "case": "Best",
+                              "actions": {
+                                "Set_WorkTypeId_U_1": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "WorkTypeId",
+                                    "value": "U"
+                                  }
+                                }
+                              }
+                            },
+                            "BIF": {
+                              "case": "BIF",
+                              "actions": {
+                                "Set_WorkTypeId_U_2": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "WorkTypeId",
+                                    "value": "U"
+                                  }
+                                }
+                              }
+                            },
+                            "PU": {
+                              "case": "PU",
+                              "actions": {
+                                "Set_WorkTypeId_U_3": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "WorkTypeId",
+                                    "value": "U"
+                                  }
+                                }
+                              }
+                            },
+                            "S_LoT": {
+                              "case": "S_LoT",
+                              "actions": {
+                                "Set_WorkTypeId_U_4": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "WorkTypeId",
+                                    "value": "U"
+                                  }
+                                }
+                              }
+                            },
+                            "Sol": {
+                              "case": "Sol",
+                              "actions": {
+                                "Set_WorkTypeId_S": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "WorkTypeId",
+                                    "value": "S"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "default": {
+                            "actions": {
+                              "Set_WorkTypeId_Default": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "WorkTypeId",
+                                  "value": "L"
+                                }
+                              }
+                            }
+                          },
+                          "expression": "@coalesce(items('For_each')?['WorkType']?['ID'], 'L')",
+                          "type": "Switch"
+                        }
+                      },
+                      "type": "Scope"
+                    },
+                    "ValidateCreateWorkOrder": {
+                      "runAfter": {
+                        "Compose_Create_Work_Order": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Function",
+                      "inputs": {
+                        "body": "@outputs('Compose_Create_Work_Order')",
+                        "headers": {
+                          "correlationId": "@{workflow()['run']['name']}",
+                          "correlationName": "[parameters('workflows_fs_int_jernhusen_la_import_workorder_name')]",
+                          "username": "jernhusen"
+                        },
+                        "function": {
+                          "id": "[concat(parameters('sites_fs_int_fa_validator_externalid'), '/functions/ValidateCreateWorkOrder')]"
+                        }
+                      }
+                    },
+                    "Set_WorkTaskActionCreate": {
+                      "runAfter": {
+                        "Compose_Update_Work_Order_": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "WorkTask",
+                        "value": [
+                          "create",
+                          "@body('ValidateCreateWorkOrder')",
+                          "update",
+                          "@outputs('Compose_Update_Work_Order_')"
+                        ]
+                      }
+                    },
+                    "Filter_EquipmentObject": {
+                      "runAfter": {
+                        "Scope_Customer_Mappings": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Query",
+                      "inputs": {
+                        "from": "@body('Ifs-Import-LA-GetCustomerInfo')?['EquipmentObject']",
+                        "where": "@equals(not(equals(item()?['Cf_Sort_Order'], null)), true)"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Ifs-Import-LA-GetCustomerInfo": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Compose_Work_Task_Update": {
+                        "runAfter": {
+                          "Scope_Customer_Mappings_2": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Compose",
+                        "inputs": {
+                          "CAffkod": "@if(less(length(coalesce(items('For_each')?['InstallationType']?['ID'], '')), 2), null, items('For_each')?['InstallationType']?['ID'])",
+                          "Contact": "@if(empty(items('For_each')?['ContactPerson']), '.', items('For_each')?['ContactPerson'])",
+                          "ContactPhoneNo": "@if(empty(items('For_each')?['ContactTelephone']), '.', items('For_each')?['ContactTelephone'])",
+                          "EMail": "@items('For_each')?['ContactEmail']",
+                          "ErrorCauseLong": "@items('For_each')?['WorkorderMeasureHiddenPlain']",
+                          "Description": "@{items('For_each')?['ID']} @{items('For_each')?['WorkorderDescriptionPlain']}",
+                          "LongDescription": "@{items('For_each')?['ID']} @{items('For_each')?['WorkorderDescriptionPlain']}",
+                          "Objstate": "@variables('Objstate')",
+                          "OriginatingSystemId": "@items('For_each')?['ID']",
+                          "PerformedWork": "@items('For_each')?['WorkorderMeasurePlain']",
+                          "PriorityId": "@variables('PriorityId')",
+                          "ReferenceNo": "@items('For_each')?['ID']",
+                          "ResourceId": "@if(contains(coalesce(items('For_each')?['Performer']?['ID'], ''), 'LOT_'), trim(replace(coalesce(items('For_each')?['Performer']?['ID'], ''), 'LOT_', '')), '')",
+                          "TaskSeq": "@body('Check_If_WorkTask_Exists')?['value']?[0]?['TaskSeq']",
+                          "ReportedBy": "AZURJERN"
+                        }
+                      },
+                      "Scope_Customer_Mappings_2": {
+                        "actions": {
+                          "Switch_Map_Objstate": {
+                            "cases": {
+                              "RELEASED": {
+                                "case": "RELEASED",
+                                "actions": {
+                                  "Set_Objstate_RELEASED": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "Objstate",
+                                      "value": "RELEASED"
+                                    }
+                                  }
+                                }
+                              },
+                              "FÅ": {
+                                "case": "FÅ",
+                                "actions": {
+                                  "Set_Objstate_WORKSTARTED": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "Objstate",
+                                      "value": "WORKSTARTED"
+                                    }
+                                  }
+                                }
+                              },
+                              "K": {
+                                "case": "K",
+                                "actions": {
+                                  "Set_Objstate_WORKDONE": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "Objstate",
+                                      "value": "WORKDONE"
+                                    }
+                                  }
+                                }
+                              },
+                              "P": {
+                                "case": "P",
+                                "actions": {
+                                  "Set_Objstate_WORKSTARTED_2": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "Objstate",
+                                      "value": "WORKSTARTED"
+                                    }
+                                  }
+                                }
+                              },
+                              "S": {
+                                "case": "S",
+                                "actions": {
+                                  "Set_Objstate__WORKSTARTED_3": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "Objstate",
+                                      "value": "WORKSTARTED"
+                                    }
+                                  }
+                                }
+                              },
+                              "DONE": {
+                                "case": "DONE",
+                                "actions": {
+                                  "Set_Objstate__WORKDONE_2": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "Objstate",
+                                      "value": "WORKDONE"
+                                    }
+                                  }
+                                }
+                              },
+                              "CANCELED": {
+                                "case": "CANCELED",
+                                "actions": {
+                                  "Set_Objstate_CANCELED": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "Objstate",
+                                      "value": "CANCELED"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "default": {
+                              "actions": {
+                                "Set_Objstate_Null": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "Objstate",
+                                    "value": "@null"
+                                  }
+                                }
+                              }
+                            },
+                            "expression": "@if(equals(items('For_each')?['WorkorderStatus'], 2), \r\n    'DONE', \r\n    if(equals(items('For_each')?['WorkorderStatus'], 9), \r\n        'CANCELED', \r\n        coalesce(items('For_each')?['Workstatus']?['ID'], 'DEFAULT')\r\n    )\r\n)",
+                            "type": "Switch"
+                          },
+                          "Switch_Map_Priority_2": {
+                            "runAfter": {
+                              "Switch_Map_Objstate": [
+                                "Succeeded"
+                              ]
+                            },
+                            "cases": {
+                              "_1": {
+                                "case": "1",
+                                "actions": {
+                                  "Set_PrioUpdate_1_": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "PriorityId",
+                                      "value": "1"
+                                    }
+                                  }
+                                }
+                              },
+                              "_2": {
+                                "case": "2",
+                                "actions": {
+                                  "Set_PrioUpdate_2": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "PriorityId",
+                                      "value": "2"
+                                    }
+                                  }
+                                }
+                              },
+                              "_3": {
+                                "case": "3",
+                                "actions": {
+                                  "Set_PrioUpdate_3": {
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "PriorityId",
+                                      "value": "3"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "default": {
+                              "actions": {
+                                "Set_Prio_Default_1": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "PriorityId",
+                                    "value": "3"
+                                  }
+                                }
+                              }
+                            },
+                            "expression": "@items('For_each')?['Priority']?['ID']",
+                            "type": "Switch"
+                          }
+                        },
+                        "type": "Scope"
+                      },
+                      "Set_WorkTaskActionUpdate": {
+                        "runAfter": {
+                          "ValidateUpdateWorkTask": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "WorkTask",
+                          "value": [
+                            "update",
+                            "@body('ValidateUpdateWorkTask')"
+                          ]
+                        }
+                      },
+                      "ValidateUpdateWorkTask": {
+                        "runAfter": {
+                          "Compose_Work_Task_Update": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Function",
+                        "inputs": {
+                          "body": "@outputs('Compose_Work_Task_Update')",
+                          "headers": {
+                            "correlationId": "@{workflow()['run']['name']}",
+                            "correlationName": "[parameters('workflows_fs_int_jernhusen_la_import_workorder_name')]",
+                            "username": "jernhusen"
+                          },
+                          "function": {
+                            "id": "[concat(parameters('sites_fs_int_fa_validator_externalid'), '/functions/ValidateUpdateWorkTask')]"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "less": [
+                          "@length(body('Check_If_WorkTask_Exists')?['value'])",
+                          1
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "If"
+                },
+                "Ifs-Import-LA-GetCustomerInfo": {
+                  "runAfter": {
+                    "Check_If_WorkTask_Exists": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflow": {
+                        "id": "[parameters('workflows_fs_int_ifs_la_getcustomerinfo_externalid')]"
+                      },
+                      "triggerName": "When_a_HTTP_request_is_received"
+                    },
+                    "body": {
+                      "filter_mchcode": "endswith(MchCode,'-@{coalesce(items('For_each')?['Building']?['ID'], items('For_each')?['Land']?['ID'], '-')}') and SupMchCode eq 'JH' and OperationalStatusDb eq 'IN_OPERATION'",
+                      "default_mchcode": "MchCode eq 'AZURJERN' and SupMchCode eq 'JH' and OperationalStatusDb eq 'IN_OPERATION'"
+                    }
+                  }
+                },
+                "HttpStart_Durable": {
+                  "runAfter": {
+                    "Compose_function_input": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Function",
+                  "inputs": {
+                    "body": "@outputs('Compose_function_input')",
+                    "headers": {
+                      "username": "jernhusen",
+                      "commands": "WT,",
+                      "correlationid": "@{workflow()['run']['name']}",
+                      "correlationName": "[parameters('workflows_fs_int_jernhusen_la_import_workorder_name')]"
+                    },
+                    "function": {
+                      "id": "[concat(parameters('sites_fs_int_ifs_fa_msgproducer_externalid'), '/functions/Process_HttpStart')]"
+                    }
+                  },
+                  "operationOptions": "DisableAsyncPattern"
+                },
+                "Compose_function_input": {
+                  "runAfter": {
+                    "Condition_Work_Order_Does_Not_Exists": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": {
+                    "WorkTask": "@variables('WorkTask')",
+                    "Timerows": [],
+                    "WorkOrder": [],
+                    "OriginatingSystemId": "@items('For_each')?['ID']",
+                    "TablestorageId": "@items('For_each')?['ID']"
+                  }
+                },
+                "Check_If_WorkTask_Exists": {
+                  "type": "ApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connection": {
+                        "name": "@parameters('$connections')['azuretables']['connectionId']"
+                      }
+                    },
+                    "method": "get",
+                    "path": "/v2/storageAccounts/@{encodeURIComponent(encodeURIComponent('AccountNameFromSettings'))}/tables/@{encodeURIComponent('ifsworktasklookupjernhusen')}/entities",
+                    "queries": {
+                      "$filter": "PartitionKey eq 'jernhusen' and RowKey eq '@{items('For_each')?['ID']}' "
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Insert_or_Replace_Entity": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 1
+                }
+              }
+            },
+            "Get_FromModifyTime": {
+              "runAfter": {},
+              "type": "ApiConnection",
+              "inputs": {
+                "host": {
+                  "connection": {
+                    "name": "@parameters('$connections')['azuretables_2']['connectionId']"
+                  }
+                },
+                "method": "get",
+                "path": "/Tables/@{encodeURIComponent('lastcheckedtime')}/entities",
+                "queries": {
+                  "$filter": "PartitionKey eq 'jernhusen'",
+                  "$select": "FromModifyDateTime"
+                }
+              }
+            },
+            "HTTP_Get_Work_Orders": {
+              "runAfter": {
+                "Get_jernhusen_auth": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Http",
+              "inputs": {
+                "uri": "[parameters('jernhusen_api_uri')]",
+                "method": "GET",
+                "headers": {
+                  "Authorization": "@{body('Get_jernhusen_auth')?['value']}",
+                  "Content-Type": "application/json"
+                },
+                "queries": {
+                  "filter": "@{outputs('Compose_HTTP_Query_Filters')}",
+                  "take": "500"
+                }
+              },
+              "runtimeConfiguration": {
+                "staticResult": {
+                  "staticResultOptions": "Disabled",
+                  "name": "HTTP_Get_Work_Orders0"
+                }
+              }
+            },
+            "Init_Utc": {
+              "runAfter": {
+                "Get_FromModifyTime": [
+                  "Succeeded"
+                ]
+              },
+              "type": "InitializeVariable",
+              "inputs": {
+                "variables": [
+                  {
+                    "name": "utcNow",
+                    "type": "string",
+                    "value": "@{utcNow()}"
+                  }
+                ]
+              }
+            },
+            "Insert_or_Replace_Entity": {
+              "runAfter": {
+                "HTTP_Get_Work_Orders": [
+                  "Succeeded"
+                ]
+              },
+              "type": "ApiConnection",
+              "inputs": {
+                "host": {
+                  "connection": {
+                    "name": "@parameters('$connections')['azuretables_2']['connectionId']"
+                  }
+                },
+                "method": "put",
+                "body": {
+                  "FromModifyDateTime": "@{convertFromUtc(variables('utcNow'),'W. Europe Standard Time','yyyy-MM-ddTHH:mm:ss')}"
+                },
+                "path": "/Tables/@{encodeURIComponent('lastcheckedtime')}/entities(PartitionKey='@{encodeURIComponent('jernhusen')}',RowKey='@{encodeURIComponent('4')}')"
+              }
+            },
+            "Compose_HTTP_Query_Filters": {
+              "runAfter": {
+                "Init_Objstate": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": [
+                {
+                  "property": "modifyDate",
+                  "value": "@{first(body('Get_FromModifyTime')?['value'])?['FromModifyDateTime']}",
+                  "operator": "gt"
+                },
+                {
+                  "property": "workGroupGuid",
+                  "value": "4400034474",
+                  "operator": "eq"
+                },
+                {
+                  "property": "isPreventiveMaintenanceGenerated",
+                  "value": "false",
+                  "operator": "eq"
+                }
+              ]
+            },
+            "Init_Prio": {
+              "runAfter": {
+                "Init_WorkTask_array": [
+                  "Succeeded"
+                ]
+              },
+              "type": "InitializeVariable",
+              "inputs": {
+                "variables": [
+                  {
+                    "name": "PriorityId",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "Init_WorkTypeId": {
+              "runAfter": {
+                "Init_Prio": [
+                  "Succeeded"
+                ]
+              },
+              "type": "InitializeVariable",
+              "inputs": {
+                "variables": [
+                  {
+                    "name": "WorkTypeId",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "Init_Objstate": {
+              "runAfter": {
+                "Init_WorkTypeId": [
+                  "Succeeded"
+                ]
+              },
+              "type": "InitializeVariable",
+              "inputs": {
+                "variables": [
+                  {
+                    "name": "Objstate",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "Init_WorkTask_array": {
+              "runAfter": {
+                "Init_Utc": [
+                  "Succeeded"
+                ]
+              },
+              "type": "InitializeVariable",
+              "inputs": {
+                "variables": [
+                  {
+                    "name": "WorkTask",
+                    "type": "array"
+                  }
+                ]
+              }
+            },
+            "Get_jernhusen_auth": {
+              "runAfter": {
+                "Compose_HTTP_Query_Filters": [
+                  "Succeeded"
+                ]
+              },
+              "type": "ApiConnection",
+              "inputs": {
+                "host": {
+                  "connection": {
+                    "name": "@parameters('$connections')['keyvault']['connectionId']"
+                  }
+                },
+                "method": "get",
+                "path": "/secrets/@{encodeURIComponent('fs-int-jernhusen-basicauth')}/value"
+              },
+              "runtimeConfiguration": {
+                "secureData": {
+                  "properties": [
+                    "inputs",
+                    "outputs"
+                  ]
+                }
+              }
+            }
+          },
+          "outputs": {}
+        },
+        "parameters": {
+          "$connections": {
+            "value": {
+              "azuretables": {
+                "id": "[parameters('connections_azuretables_id')]",
+                "connectionId": "[parameters('connections_azuretables_externalid')]",
+                "connectionName": "[parameters('connections_azuretables_name')]"
+              },
+              "azuretables_2": {
+                "id": "[parameters('connections_azuretables_id_2')]",
+                "connectionId": "[parameters('connections_azuretables_externalid_2')]",
+                "connectionName": "[parameters('connections_azuretables_name_2')]"
+              },
+              "keyvault": {
+                "id": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/providers/Microsoft.Web/locations/swedencentral/managedApis/keyvault",
+                "connectionId": "[parameters('connections_keyvault_externalid')]",
+                "connectionName": "keyvault",
+                "connectionProperties": {
+                  "authentication": {
+                    "type": "ManagedServiceIdentity"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workflows_fs_int_jernhusen_la_import_workorder_name": {
+      "value": "fs-int-jernhusen-la-import-workorder-test"
+    },
+    "jernhusen_api_uri": {
+      "value": "https://test-j8.jernhusen.se/api/v2/workorder"
+    },
+    "sites_fs_int_fa_validator_externalid": {
+      "value": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-ifs-rg-test/providers/Microsoft.Web/sites/fs-int-ifs-fa-validator-test"
+    },
+    "workflows_fs_int_ifs_la_getcustomerinfo_externalid": {
+      "value": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-ifs-rg-test/providers/Microsoft.Logic/workflows/fs-int-ifs-la-getcustomerinfo-test"
+    },
+    "sites_fs_int_ifs_fa_msgproducer_externalid": {
+      "value": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-ifs-rg-test/providers/Microsoft.Web/sites/fs-int-ifs-fa-msgproducer-test"
+    },
+    "connections_azuretables_externalid": {
+      "value": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-common-rg-test/providers/Microsoft.Web/connections/azuretables-1"
+    },
+    "connections_azuretables_id": {
+      "value": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/providers/Microsoft.Web/locations/swedencentral/managedApis/azuretables"
+    },
+    "connections_azuretables_name": {
+      "value": "azuretables-1"
+    },
+    "connections_azuretables_externalid_2": {
+      "value": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-common-rg-test/providers/Microsoft.Web/connections/azuretables-2"
+    },
+    "connections_azuretables_id_2": {
+      "value": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/providers/Microsoft.Web/locations/swedencentral/managedApis/azuretables"
+    },
+    "connections_azuretables_name_2": {
+      "value": "azuretables-2"
+    },
+    "connections_keyvault_externalid": {
+      "value": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/resourceGroups/fs-int-cons-swe-common-rg-test/providers/Microsoft.Web/connections/keyvault"
+    },
+    "connections_keyvault_id": {
+      "value": "/subscriptions/63aaaedc-678c-4fcf-b8c6-a9e7e38a6d42/providers/Microsoft.Web/locations/swedencentral/managedApis/keyvault"
+    },
+    "connections_keyvault_name": {
+      "value": "keyvault"
+    }
+  }
+}
